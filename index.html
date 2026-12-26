@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بطاقة صعود — رحلة فرح إلى ٢٠٢٧ ✈</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root{
+    --gold:#f2c879; --gold2:#e8b04b;
+    --ink:#1a1030; --paper:#fff8ee;
+    --rose:#ff7ba9; --violet:#6d4bd8;
+  }
+  html,body{ height:100%; }
+  body{
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    background: radial-gradient(1200px 800px at 50% -10%, #3b2a6d 0%, #221547 45%, #120a2a 100%);
+    color:#fff; overflow-x:hidden; min-height:100%;
+  }
+  #sky{ position:fixed; inset:0; z-index:0; }
+  .wrap{ position:relative; z-index:2; max-width:560px; margin:0 auto; padding:18px 14px 40px; }
+
+  /* ---------- Header ---------- */
+  header{ text-align:center; padding:10px 0 4px; }
+  .badge{
+    display:inline-block; font-size:13px; letter-spacing:1px;
+    border:1px solid rgba(242,200,121,.55); color:var(--gold);
+    padding:6px 16px; border-radius:30px; background:rgba(242,200,121,.07);
+  }
+  .countdown{
+    margin-top:12px; display:flex; justify-content:center; gap:10px; direction:ltr;
+  }
+  .cd-box{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+    border-radius:14px; padding:8px 0; min-width:64px; backdrop-filter: blur(4px);
+  }
+  .cd-num{ font-size:22px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .cd-lbl{ font-size:10px; opacity:.75; margin-top:2px; }
+  .cd-title{ text-align:center; font-size:13px; opacity:.85; margin-top:10px; }
+  .cd-title b{ color:var(--gold); }
+
+  /* ---------- Ticket ---------- */
+  .ticket{ margin-top:22px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.5)); }
+  .t-main{
+    background:linear-gradient(160deg,#fffdf8 0%, #fff3df 100%);
+    color:var(--ink); border-radius:22px 22px 0 0; padding:22px 20px 16px; position:relative; overflow:hidden;
+  }
+  .t-main::before{
+    content:""; position:absolute; top:-60px; left:-60px; width:180px; height:180px;
+    background:radial-gradient(circle, rgba(232,176,75,.22), transparent 70%);
+  }
+  .t-top{ display:flex; justify-content:space-between; align-items:center; }
+  .t-brand{ font-weight:800; font-size:15px; color:#7a4a12; letter-spacing:.5px; }
+  .t-brand span{ color:var(--violet); }
+  .t-tag{
+    background:var(--violet); color:#fff; font-size:11px; font-weight:700;
+    padding:4px 12px; border-radius:20px; letter-spacing:1px;
+  }
+  .route{ display:flex; align-items:center; justify-content:space-between; margin:26px 6px 8px; direction:ltr; }
+  .city{ text-align:center; }
+  .city .code{ font-size:44px; font-weight:900; letter-spacing:2px; color:var(--ink); line-height:1; }
+  .city .name{ font-size:12px; color:#8a6a3a; margin-top:6px; font-weight:600; }
+  .path{ flex:1; position:relative; height:44px; margin:0 8px; }
+  .path .line{ position:absolute; top:50%; left:0; right:0; border-top:2px dashed #d8b98a; }
+  .plane{ position:absolute; top:50%; left:0; font-size:22px; transform:translate(-50%,-50%); animation:fly 4s ease-in-out infinite; }
+  @keyframes fly{ 0%,100%{ left:8%; } 50%{ left:92%; } }
+
+  .fields{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+  .zone{
+    position:relative; text-align:right; cursor:pointer; border:none;
+    background:rgba(109,75,216,.06); border:1.5px dashed rgba(109,75,216,.45);
+    border-radius:14px; padding:12px 14px; font-family:inherit; color:var(--ink);
+    transition:transform .18s ease, background .18s ease, border-color .18s;
+  }
+  .zone:active{ transform:scale(.96); }
+  .zone .lbl{ font-size:10.5px; color:#8a6a3a; font-weight:700; letter-spacing:.5px; }
+  .zone .val{ font-size:16.5px; font-weight:800; margin-top:3px; }
+  .zone .hint{
+    position:absolute; top:-9px; left:10px; background:var(--rose); color:#fff;
+    font-size:9.5px; font-weight:700; padding:2px 9px; border-radius:12px; animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); opacity:1;} 50%{ transform:scale(1.1); opacity:.75;} }
+  .zone.done{ border-style:solid; border-color:rgba(46,160,90,.6); background:rgba(46,160,90,.08); }
+  .zone.done::after{
+    content:"✓ اتقريت"; position:absolute; bottom:6px; left:10px;
+    font-size:10px; font-weight:800; color:#2ea05a;
+  }
+  .zone.done .hint{ display:none; }
+
+  /* stub */
+  .t-stub{
+    background:linear-gradient(160deg,#2b1b57 0%, #1d113e 100%);
+    border-radius:0 0 22px 22px; padding:16px 20px 20px; position:relative;
+  }
+  .t-stub::before{
+    content:""; position:absolute; top:0; left:0; right:0;
+    border-top:3px dashed rgba(242,200,121,.5); transform:translateY(-50%);
+  }
+  .stub-row{ display:flex; justify-content:space-between; align-items:center; gap:14px; }
+  .stub-info .lbl{ font-size:10px; color:var(--gold); opacity:.85; letter-spacing:1px; }
+  .stub-info .val{ font-size:15px; font-weight:800; margin-top:3px; }
+  .barcode{
+    flex:1; max-width:180px; height:44px; cursor:pointer; border-radius:6px;
+    background:repeating-linear-gradient(90deg,
+      #f2c879 0 2px, transparent 2px 5px,
+      #f2c879 5px 6px, transparent 6px 11px,
+      #f2c879 11px 14px, transparent 14px 17px);
+    opacity:.9; transition:opacity .2s;
+  }
+  .barcode:active{ opacity:.5; }
+  .stub-hint{ text-align:center; font-size:10.5px; color:var(--gold); opacity:.8; margin-top:10px; }
+
+  /* ---------- Message box ---------- */
+  #msgbox{
+    margin-top:22px; background:rgba(255,255,255,.07); border:1px solid rgba(242,200,121,.35);
+    border-radius:20px; padding:20px 18px; backdrop-filter:blur(6px);
+    opacity:0; transform:translateY(14px); transition:all .45s ease; pointer-events:none;
+  }
+  #msgbox.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  #msgbox .m-lbl{ font-size:11px; color:var(--gold); letter-spacing:2px; font-weight:800; }
+  #msgbox .m-txt{ font-size:18px; line-height:2; margin-top:10px; font-weight:600; }
+  #msgbox .m-hint{ margin-top:14px; font-size:11.5px; opacity:.65; text-align:center; }
+
+  /* ---------- Final ---------- */
+  #final{
+    display:none; margin-top:24px; text-align:center; padding:26px 18px;
+    border-radius:22px; background:linear-gradient(150deg, rgba(242,200,121,.18), rgba(255,123,169,.14));
+    border:1px solid rgba(242,200,121,.55);
+  }
+  #final h2{ font-size:24px; color:var(--gold); margin-bottom:12px; }
+  #final p{ font-size:17px; line-height:2.1; font-weight:600; }
+  #final .sign{ margin-top:16px; font-size:14px; opacity:.85; }
+  .replay{
+    margin-top:18px; background:none; border:1px solid rgba(255,255,255,.35); color:#fff;
+    padding:9px 26px; border-radius:30px; font-family:inherit; font-size:13.5px; cursor:pointer;
+  }
+
+  footer{ text-align:center; margin-top:30px; font-size:12px; opacity:.6; }
+  footer b{ color:var(--rose); }
+
+  @media (max-width:380px){
+    .city .code{ font-size:36px; }
+    .zone .val{ font-size:15px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="badge">✈ رحلة السعادة الدولية</div>
+    <div class="countdown" id="cd">
+      <div class="cd-box"><div class="cd-num" id="d">--</div><div class="cd-lbl">يوم</div></div>
+      <div class="cd-box"><div class="cd-num" id="h">--</div><div class="cd-lbl">ساعة</div></div>
+      <div class="cd-box"><div class="cd-num" id="m">--</div><div class="cd-lbl">دقيقة</div></div>
+      <div class="cd-box"><div class="cd-num" id="s">--</div><div class="cd-lbl">ثانية</div></div>
+    </div>
+    <div class="cd-title">المتبقي على إقلاع رحلة <b>٢٠٢٧</b> براكبة واحدة مميزة جداً</div>
+  </header>
+
+  <div class="ticket">
+    <div class="t-main">
+      <div class="t-top">
+        <div class="t-brand">فرح <span>إيرلاينز</span> · FARAH AIRLINES</div>
+        <div class="t-tag">BOARDING PASS</div>
+      </div>
+
+      <div class="route">
+        <div class="city"><div class="code">٢٠٢٦</div><div class="name">سنة مضت</div></div>
+        <div class="path"><div class="line"></div><div class="plane">✈️</div></div>
+        <div class="city"><div class="code">٢٠٢٧</div><div class="name">سنة جديدة</div></div>
+      </div>
+
+      <div class="fields">
+        <button class="zone" data-i="0"><span class="hint">اضغطي هنا ✨</span><div class="lbl">الراكبة</div><div class="val">فرح</div></button>
+        <button class="zone" data-i="1"><span class="hint">اضغطي هنا ✨</span><div class="lbl">المقعد</div><div class="val">القلب · 1A</div></button>
+        <button class="zone" data-i="2"><span class="hint">اضغطي هنا ✨</span><div class="lbl">البوابة</div><div class="val">الحب · G7</div></button>
+        <button class="zone" data-i="3"><span class="hint">اضغطي هنا ✨</span><div class="lbl">درجة الرحلة</div><div class="val">كل حاجة 💜</div></button>
+      </div>
+    </div>
+
+    <div class="t-stub">
+      <div class="stub-row">
+        <div class="stub-info">
+          <div class="lbl">رقم الرحلة</div>
+          <div class="val">FY-2027</div>
+        </div>
+        <div class="barcode" id="barcode" title="اضغطي على الباركود"></div>
+      </div>
+      <div class="stub-hint">📱 اضغطي على أجزاء التذكرة والباركود — في رسايل مستنياكي</div>
+    </div>
+  </div>
+
+  <div id="msgbox">
+    <div class="m-lbl" id="m-lbl"></div>
+    <div class="m-txt" id="m-txt"></div>
+    <div class="m-hint" id="m-hint"></div>
+  </div>
+
+  <div id="final">
+    <h2>🛬 هبطت رحلة ٢٠٢٧</h2>
+    <p>كل سنة وأنتِ طيبة يا فرح 🎉<br>
+    أول سنة جديدة وأنا مبسوط إني عرفتك.<br>
+    أختي وصديقتي وحبيبتي وكل حاجة جميلة في حياتي —<br>
+    ٢٠٢٧ مش هتبقى سنة عادية، دي سنة وجودك فيها. 💜</p>
+    <div class="sign">— من حد بيحبك من كل قلبه</div>
+    <button class="replay" onclick="location.reload()">🔄 إعادة الرحلة</button>
+  </div>
+
+  <footer>صُنع بحب خالص من أجل <b>فرح</b> · دخول ٢٠٢٧ 💜</footer>
+</div>
+
+<script>
+/* ---------- Messages ---------- */
+const msgs = [
+  { lbl:"✈ الراكبة — فرح",
+    txt:"يا فرح، كل الركاب بيعدوا على البوابة عشان يركبوا الطيارة، إنتي بس اللي ركبتي حياتي من غير ما أحجز. اسمك على التذكرة هو أجمل حاجة اتكتبت السنة دي.",
+    hint:"في كمان رسالة عند «المقعد» 👇" },
+  { lbl:"💺 المقعد — القلب 1A",
+    txt:"حجزتلك مقعد 1A في القلب، الشباك جنبك يطل على كل أحلامك، وحد جنبك دايماً مهما حصل. المقعد ده ملكك مدى الحياة، مفيش ترقية أعلى منه.",
+    hint:"روحي للبوابة دلوقتي 👇" },
+  { lbl:"🚪 البوابة — الحب G7",
+    txt:"بوابة رقم G7: بوابة الحب. أول ما تقولي اسمك عليها بتتفتح لوحدها، لأن الحب ده مش محتاج تفتيش. امشي منها وانتي مطمّنة، كل الطريق واصل لقلبي.",
+    hint:"باقي حاجة أخيرة عند «درجة الرحلة» 👇" },
+  { lbl:"💜 درجة الرحلة — كل حاجة",
+    txt:"درجة أولى؟ لا. درجة رجال الأعمال؟ لا. أنتِ درجة ما لهاش اسم: أخت لما كون محتاج سند، وصديقة لما كون محتاج أضحك، وحبيبة لما الدنيا تضيق. أنتِ كل الدرجات في رحلة واحدة.",
+    hint:"آخر حاجة: اضغطي على الباركود تحت 👇" },
+  { lbl:"🎫 الباركود — رسالة آخر الرحلة",
+    txt:"لما الماسح وصل لباركودك، طلعت النتيجة: «هذه الراكبة هي السبب إن صاحب التذكرة مبسوط إنه عرفها». فرح، ٢٠٢٧ مستنياكي، والدنيا أحلى بوجودك فيها.",
+    hint:"استني ثانية... 🎉" }
+];
+
+const zones = document.querySelectorAll('.zone');
+const barcode = document.getElementById('barcode');
+const msgbox = document.getElementById('msgbox');
+const mLbl = document.getElementById('m-lbl');
+const mTxt = document.getElementById('m-txt');
+const mHint = document.getElementById('m-hint');
+let read = new Set();
+
+function showMsg(i){
+  const m = msgs[i];
+  mLbl.textContent = m.lbl;
+  mTxt.textContent = m.txt;
+  mHint.textContent = m.hint;
+  msgbox.classList.remove('show');
+  void msgbox.offsetWidth; /* restart animation */
+  msgbox.classList.add('show');
+  msgbox.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+zones.forEach(z=>{
+  z.addEventListener('click', ()=>{
+    const i = +z.dataset.i;
+    z.classList.add('done');
+    read.add(i);
+    showMsg(i);
+    if(read.size === 4){
+      barcode.style.boxShadow = '0 0 22px rgba(242,200,121,.9)';
+      barcode.style.animation = 'pulse 1.2s infinite';
+    }
+  });
+});
+
+barcode.addEventListener('click', ()=>{
+  if(read.size < 4){
+    mLbl.textContent = '🎫 الباركود';
+    mTxt.textContent = 'الباركود ده مش هيقرأ غير لما تخلصي كل رسايل التذكرة الأول يا فرح 😄 ارجعي لأجزاء البطاقة اللي فوق.';
+    mHint.textContent = 'اقري الرسايل الأربعة الأولى ❤️';
+    msgbox.classList.remove('show'); void msgbox.offsetWidth; msgbox.classList.add('show');
+    return;
+  }
+  showMsg(4);
+  setTimeout(finalShow, 2600);
+});
+
+let finalDone = false;
+function finalShow(){
+  if(finalDone) return; finalDone = true;
+  document.getElementById('final').style.display = 'block';
+  msgbox.style.display = 'none';
+  confettiBurst();
+  document.getElementById('final').scrollIntoView({ behavior:'smooth' });
+}
+
+/* ---------- Countdown to 2027 ---------- */
+const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+  const diff = target - Date.now();
+  const el = id => document.getElementById(id);
+  if(diff <= 0){
+    el('d').textContent='00'; el('h').textContent='00';
+    el('m').textContent='00'; el('s').textContent='00';
+    document.querySelector('.cd-title').innerHTML = '🎉 ٢٠٢٧ وصلت — كل سنة وأنتِ طيبة يا فرح!';
+    if(!finalDone && read.size>=5) finalShow();
+    return;
+  }
+  el('d').textContent = pad(Math.floor(diff/86400000));
+  el('h').textContent = pad(Math.floor(diff/3600000)%24);
+  el('m').textContent = pad(Math.floor(diff/60000)%60);
+  el('s').textContent = pad(Math.floor(diff/1000)%60);
+  setTimeout(tick, 1000);
+}
+tick();
+
+/* ---------- Starry sky + shooting stars ---------- */
+const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+let W, H, stars = [];
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  stars = Array.from({length: Math.min(140, W/6)}, ()=>({
+    x: Math.random()*W, y: Math.random()*H,
+    r: Math.random()*1.4+.3, p: Math.random()*Math.PI*2, sp: .008+Math.random()*.02
+  }));
+}
+resize(); addEventListener('resize', resize);
+let shooter = null;
+function loop(){
+  cx.clearRect(0,0,W,H);
+  for(const s of stars){
+    s.p += s.sp;
+    const a = .35 + Math.abs(Math.sin(s.p))*.65;
+    cx.globalAlpha = a;
+    cx.fillStyle = '#fff';
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  if(!shooter && Math.random() < .006){
+    shooter = { x: Math.random()*W*.7, y: Math.random()*H*.3, vx: 6+Math.random()*4, vy: 2+Math.random()*2, life: 1 };
+  }
+  if(shooter){
+    shooter.x += shooter.vx; shooter.y += shooter.vy; shooter.life -= .02;
+    const g = cx.createLinearGradient(shooter.x, shooter.y, shooter.x-70, shooter.y-25);
+    g.addColorStop(0, 'rgba(255,255,255,'+Math.max(shooter.life,0)+')');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.strokeStyle = g; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(shooter.x, shooter.y); cx.lineTo(shooter.x-70, shooter.y-25); cx.stroke();
+    if(shooter.life <= 0 || shooter.x > W+100) shooter = null;
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* ---------- Confetti (hearts & gold) ---------- */
+function confettiBurst(){
+  const c = document.createElement('canvas');
+  c.style.cssText = 'position:fixed;inset:0;z-index:50;pointer-events:none';
+  document.body.appendChild(c);
+  const x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#f2c879','#ff7ba9','#ffffff','#b79bff','#ffd6e6'];
+  const ps = Array.from({length:160}, ()=>({
+    x: c.width/2 + (Math.random()-.5)*160,
+    y: c.height*.35,
+    vx: (Math.random()-.5)*11,
+    vy: -Math.random()*11-3,
+    r: 4+Math.random()*6,
+    col: cols[Math.floor(Math.random()*cols.length)],
+    heart: Math.random() < .35,
+    rot: Math.random()*6, vr: (Math.random()-.5)*.25
+  }));
+  let frames = 0;
+  (function anim(){
+    x.clearRect(0,0,c.width,c.height);
+    let alive = false;
+    for(const p of ps){
+      p.vy += .18; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if(p.y < c.height+40) alive = true;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.rot); x.fillStyle = p.col;
+      if(p.heart){
+        x.font = (p.r*2.4)+'px serif'; x.textAlign='center';
+        x.fillText('❤', 0, 0);
+      } else {
+        x.globalAlpha = .9; x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);
+      }
+      x.restore();
+    }
+    frames++;
+    if(alive && frames < 400) requestAnimationFrame(anim);
+    else c.remove();
+  })();
+}
+</script>
+</body>
+</html>
